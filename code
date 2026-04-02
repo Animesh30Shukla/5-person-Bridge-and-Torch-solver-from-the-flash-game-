@@ -1,0 +1,115 @@
+#include <iostream>
+#include <vector>
+#include <string>
+#include <algorithm>
+#include <numeric>
+
+using namespace std;
+
+vector<string> progress = {"Path goes as : "};
+int t=0;
+
+bool checkt(){
+    if (t>30){
+        string temp;
+        cout << "time exceeded! backtracking..."<<endl;
+        return true;
+    }
+    else {
+        cout<< "current time is " + to_string(t)<<endl;
+        return false;
+    }
+}
+class family{
+    public:
+    static vector<family*> allmembers;
+    bool passed=0;
+    string name;
+    int time;
+    family(string s, int T) : name(s), time(T){
+        cout<<name + " is created with time " + to_string(time)<<endl;
+        allmembers.push_back(this);
+    }
+    ~family(){
+        cout<<name + " is destroyed :("<<endl;
+        allmembers.erase(remove(allmembers.begin(), allmembers.end(), this), allmembers.end());
+    }
+    static void displaypositions(){
+        for( string& temp : progress){
+            cout<< temp;
+        }
+        cout<<endl;
+        cout<< "Not passed:"<<endl;
+        for (family* mem : allmembers){
+            if( !mem->passed){
+                cout<<mem->name<<endl;
+            }
+        }
+        cout<< "Passed:"<<endl;
+        for (family* mem : allmembers){
+            if( mem->passed){
+                cout<<mem->name<<endl;
+            }
+        }
+    }
+    static void oneloop(){
+    checkt();
+    family::displaypositions();
+    for( int i = 0; i<allmembers.size(); i++){
+        family* run1 = allmembers[i];
+            if (run1->passed){
+                continue;
+            }
+        for( int j = i + 1; j<allmembers.size(); j++){
+            family* run2 = allmembers[j];
+            if (run2->passed){
+                continue;
+            }
+            t = t + max(run1->time, run2 ->time);
+            if(checkt()){
+                t = t - max(run1->time, run2 ->time);
+                continue;
+            }
+            cout<<run1->name + " passing with " + run2->name<<endl;
+            run1->passed =1;
+            run2->passed =1;
+            progress.push_back(run1->name + " and " + run2->name + " passed, ");
+            family::displaypositions();
+            if (all_of(allmembers.begin(), allmembers.end(), [](family* mem){ return mem->passed;})){
+                cout<<" all passed!!!";
+                exit(0);
+            }
+            for(family* run3 : allmembers){
+                if (!run3->passed){
+                continue;
+                }
+                cout<<run3->name + " returns"<<endl;
+                run3->passed=0;
+                progress.push_back(run3->name + " returns, ");
+                t=t+ run3->time;
+                oneloop();
+                run3->passed=1;
+                progress.pop_back();
+                t=t-run3->time;
+            }
+            run1->passed =0;
+            run2->passed =0;
+            progress.pop_back();
+            t = t - max(run1->time, run2 ->time);
+        }
+    }
+    }
+
+};
+
+vector<family*> family::allmembers;
+int main(){
+    family fast("fast", 1);
+    family slow("slow", 3);
+    family mom("mom", 6);
+    family dad("dad", 8);
+    family old("old", 12);
+    family::oneloop();
+    cout<< "end of program"<<endl;
+    return 10;
+}
