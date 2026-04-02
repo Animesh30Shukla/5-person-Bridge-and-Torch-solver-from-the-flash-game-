@@ -1,0 +1,195 @@
+fast is created with time 1
+slow is created with time 3
+mom is created with time 6
+dad is created with time 8
+old is created with time 12
+current time is 0
+Path goes as : 
+Not passed:
+fast
+slow
+mom
+dad
+old
+Passed:
+current time is 3
+fast passing with slow
+Path goes as : fast and slow passed, 
+Not passed:
+mom
+dad
+old
+Passed:
+fast
+slow
+fast returns
+current time is 4
+Path goes as : fast and slow passed, fast returns, 
+Not passed:
+fast
+mom
+dad
+old
+Passed:
+slow
+current time is 10
+fast passing with mom
+Path goes as : fast and slow passed, fast returns, fast and mom passed, 
+Not passed:
+dad
+old
+Passed:
+fast
+slow
+mom
+fast returns
+current time is 11
+Path goes as : fast and slow passed, fast returns, fast and mom passed, fast returns, 
+Not passed:
+fast
+dad
+old
+Passed:
+slow
+mom
+current time is 19
+fast passing with dad
+Path goes as : fast and slow passed, fast returns, fast and mom passed, fast returns, fast and dad passed, 
+Not passed:
+old
+Passed:
+fast
+slow
+mom
+dad
+fast returns
+current time is 20
+Path goes as : fast and slow passed, fast returns, fast and mom passed, fast returns, fast and dad passed, fast returns, 
+Not passed:
+fast
+old
+Passed:
+slow
+mom
+dad
+time exceeded! backtracking...
+slow returns
+current time is 22
+Path goes as : fast and slow passed, fast returns, fast and mom passed, fast returns, fast and dad passed, slow returns, 
+Not passed:
+slow
+old
+Passed:
+fast
+mom
+dad
+time exceeded! backtracking...
+mom returns
+current time is 25
+Path goes as : fast and slow passed, fast returns, fast and mom passed, fast returns, fast and dad passed, mom returns, 
+Not passed:
+mom
+old
+Passed:
+fast
+slow
+dad
+time exceeded! backtracking...
+dad returns
+current time is 27
+Path goes as : fast and slow passed, fast returns, fast and mom passed, fast returns, fast and dad passed, dad returns, 
+Not passed:
+dad
+old
+Passed:
+fast
+slow
+mom
+time exceeded! backtracking...
+current time is 23
+fast passing with old
+Path goes as : fast and slow passed, fast returns, fast and mom passed, fast returns, fast and old passed, 
+Not passed:
+dad
+Passed:
+fast
+slow
+mom
+old
+fast returns
+current time is 24
+Path goes as : fast and slow passed, fast returns, fast and mom passed, fast returns, fast and old passed, fast returns, 
+Not passed:
+fast
+dad
+Passed:
+slow
+mom
+old
+time exceeded! backtracking...
+slow returns
+current time is 26
+Path goes as : fast and slow passed, fast returns, fast and mom passed, fast returns, fast and old passed, slow returns, 
+Not passed:
+slow
+dad
+Passed:
+fast
+mom
+old
+time exceeded! backtracking...
+mom returns
+current time is 29
+Path goes as : fast and slow passed, fast returns, fast and mom passed, fast returns, fast and old passed, mom returns, 
+Not passed:
+mom
+dad
+Passed:
+fast
+slow
+old
+time exceeded! backtracking...
+old returns
+time exceeded! backtracking...
+Path goes as : fast and slow passed, fast returns, fast and mom passed, fast returns, fast and old passed, old returns, 
+Not passed:
+dad
+old
+Passed:
+fast
+slow
+mom
+time exceeded! backtracking...
+current time is 23
+dad passing with old
+Path goes as : fast and slow passed, fast returns, fast and mom passed, fast returns, dad and old passed, 
+Not passed:
+fast
+Passed:
+slow
+mom
+dad
+old
+slow returns
+current time is 26
+Path goes as : fast and slow passed, fast returns, fast and mom passed, fast returns, dad and old passed, slow returns, 
+Not passed:
+fast
+slow
+Passed:
+mom
+dad
+old
+current time is 29
+fast passing with slow
+Path goes as : fast and slow passed, fast returns, fast and mom passed, fast returns, dad and old passed, slow returns, fast and slow passed, 
+Not passed:
+Passed:
+fast
+slow
+mom
+dad
+old
+ all passed!!!
+
+=== Code Execution Successful ===
