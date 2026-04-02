@@ -12,3 +12,6 @@ dad is with time 8
 old is with time 12
 
 And the code is bad. I am well aware. If you have some suggestions please do tell.
+
+If you are somehow desperate enough to use it, you can change the max time by changing the "30 in "if (t>30)" under "checkt()"
+and you can add more members like family member6("member6", time)
